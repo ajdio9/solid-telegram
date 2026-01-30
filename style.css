@@ -1,0 +1,320 @@
+/* ===== 全局基础 ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: "Microsoft YaHei", sans-serif;
+  background: linear-gradient(to bottom, #0b0f1a, #111827);
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.7;
+}
+
+/* ===== 顶部目录导航 ===== */
+
+.toc {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 9999;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.toc-inner {
+  max-width: 1100px;
+  margin: auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toc-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+  color: white;
+}
+
+.toc-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #60a5fa;
+}
+
+.toc-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.toc-links a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 14px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  transition: 0.25s;
+}
+
+.toc-links a:hover {
+  background: rgba(96, 165, 250, 0.18);
+  color: white;
+}
+
+/* ===== 顶部标题区 ===== */
+
+.site-header {
+  padding: 140px 20px 70px;
+  text-align: center;
+}
+
+.site-header h1 {
+  font-size: 56px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.site-header p {
+  margin-top: 18px;
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+/* ===== 主体容器 ===== */
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* ===== Section 通用样式 ===== */
+
+section {
+  margin-bottom: 90px;
+}
+
+section h2 {
+  font-size: 34px;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.section-intro {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 900px;
+}
+
+/* ===== 成果模块卡片 ===== */
+
+.result-item {
+  margin-top: 55px;
+  padding: 28px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.result-item h3 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: white;
+}
+
+.result-item p {
+  margin-bottom: 18px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ===== 图片网格展示 ===== */
+
+.image-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 15px;
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.image-grid img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: 0.25s;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 6px;
+}
+
+.image-grid img:hover {
+  transform: scale(1.04);
+}
+
+/* ===== 折叠展开功能 ===== */
+
+.collapsible {
+  max-height: 330px;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.collapsible.expanded {
+  max-height: 2000px;
+}
+
+.toggle-btn {
+  margin-top: 15px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-size: 14px;
+  background: rgba(96, 165, 250, 0.18);
+  color: white;
+  transition: 0.25s;
+}
+
+.toggle-btn:hover {
+  background: rgba(96, 165, 250, 0.35);
+}
+
+/* ===== Lightbox 放大查看 ===== */
+
+.lightbox.hidden {
+  display: none;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+}
+
+.lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* 放大图片 */
+#lightbox-img {
+  max-width: min(92vw, 1200px);
+  max-height: 86vh;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+/* 关闭按钮 */
+.lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  width: 55px;
+  height: 55px;
+  border-radius: 18px;
+  border: none;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 32px;
+  cursor: pointer;
+  z-index: 999999;
+}
+
+/* 左右箭头 */
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 75px;
+  height: 95px;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.55);
+  color: white;
+  font-size: 58px;
+  cursor: pointer;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-prev {
+  left: 28px;
+}
+
+.lightbox-next {
+  right: 28px;
+}
+
+.lightbox-prev:hover,
+.lightbox-next:hover,
+.lightbox-close:hover {
+  background: rgba(96, 165, 250, 0.25);
+}
+
+/* ===== 响应式适配（手机端） ===== */
+
+@media (max-width: 900px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .site-header h1 {
+    font-size: 42px;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+
+  .toc-links {
+    display: none;
+  }
+}
